@@ -21,3 +21,43 @@ int main(){
 }
 
 //Do not modify source code above this line 
+void inputMatrix(double data[][N]){
+	for(int i=0;i<N;i++){
+		cout<<"Row "<<i+1<<": ";
+		for(int j=0;j<N;j++){
+			cin>>data[i][j];
+		}
+	}
+}
+
+void findLocalMax(const double data[][N], bool out[][N]){
+	for(int i=0;i<N;i++){
+		for(int j=0;j<N;j++){
+			if(i==0||i==N-1||j==0||j==N-1){
+				out[i][j]=false;
+			}
+			else{
+				double c=data[i][j];
+				double u=data[i-1][j];
+				double d=data[i+1][j];
+				double r=data[i][j+1];
+				double l=data[i][j-1];
+
+				if(c>=u&&c>=d&&c>=r&&c>=l){
+					out[i][j]=true;
+				}else{
+					out[i][j]=false;
+				}
+			}
+		}
+	}
+}
+
+void showMatrix(const bool out[][N]){
+	for(int i=0;i<N;i++){
+		for(int j=0;j<N;j++){
+			cout<<out[i][j]<<" ";
+		}
+		cout<<"\n";
+	}
+}
